@@ -1,0 +1,6 @@
+<Solution>
+  <Project Path="UserAuthCQRS.API/UserAuthCQRS.API.csproj" />
+  <Project Path="UserAuthCQRS.Application/UserAuthCQRS.Application.csproj" />
+  <Project Path="UserAuthCQRS.Domain/UserAuthCQRS.Domain.csproj" />
+  <Project Path="UserAuthCQRS.Infrastructure/UserAuthCQRS.Infrastructure.csproj" />
+</Solution>
