@@ -12,5 +12,11 @@ namespace UserAuthCQRS.Domain
         public String Email { get; set; }
         public String Password { get; set; }
 
+        public string Role { get; set; } = "User";
+
+        public bool IsActive { get; set; } = true;
+
+        public DateTime createdAT { get; set; } = DateTime.UtcNow;
+
     }
 }

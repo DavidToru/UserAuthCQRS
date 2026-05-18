@@ -1,13 +1,9 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Text;
-using global::UserAuthCQRS.Application.Interfaces;
-using MediatR;
+﻿using MediatR;
+using UserAuthCQRS.Application.Helpers;
+using UserAuthCQRS.Application.Interfaces;
 using UserAuthCQRS.Domain;
-
 namespace UserAuthCQRS.Application.Queries
 {
-
     public class LoginQuery : IRequest<object>
     {
         public string Email { get; set; }
@@ -16,9 +12,11 @@ namespace UserAuthCQRS.Application.Queries
     public class LoginQueryHandler : IRequestHandler<LoginQuery, object>
     {
         private readonly IUserRepository _userRepository;
-        public LoginQueryHandler(IUserRepository userRepository)
+        private readonly JwtTokenGenerator _jwtTokenGenerator;
+        public LoginQueryHandler(IUserRepository userRepository, JwtTokenGenerator jwtTokenGenerator)
         {
             _userRepository = userRepository;
+            _jwtTokenGenerator = jwtTokenGenerator;
         }
         public async Task<object> Handle(LoginQuery request, CancellationToken cancellationToken)
         {
@@ -32,13 +30,15 @@ namespace UserAuthCQRS.Application.Queries
             {
                 return "Wrong password";
             }
+            var token = _jwtTokenGenerator.GenerateToken(user);
             return new
             {
                 user.FirstName,
                 user.LastName,
-                user.Email
+                user.Email,
+                user.Role,
+                Token = token
             };
         }
     }
 }
-
